@@ -32,7 +32,7 @@ class Entrada(ABC):
         pass
 
     def __str__(self): # permite imprimir la entrada y que se lea como un string
-        return f"{self.concierto} ${self.precio} {self.tipo}"
+        return f"{self.concierto.nombre} ${self.precio} {self.tipo}"
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------
 

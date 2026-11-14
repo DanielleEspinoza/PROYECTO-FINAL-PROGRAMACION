@@ -83,5 +83,21 @@ class Concierto:
         self.__entradas_vip -= vip # resta las entradas VIP vendidas
         self.__vendidas_vip += vip # suma las entradas VIP vendidas
 
-   
+    def __str__(self): # permite imprimir el concierto como se ve en la cartelera
+        return (f"{self.__id_concierto} | {self.__nombre} | {self.__artista} | {self.__fecha} | {self.__lugar} | "
+            f"Entradas Normales: {self.__entradas_normales} (${self.__precio_normal}) | "
+            f"Entradas VIP: {self.__entradas_vip} (${self.__precio_vip})")
+
+    def __repr__(self): # muestra el concierto de forma corta, para programadores
+        return f"Concierto('{self.__id_concierto}')"
+
+    def __eq__(self, other): # permite comparar dos conciertos
+        if not isinstance(other, Concierto):
+            return False
+        return self.__id_concierto == other.__id_concierto
+
+    def __lt__ (self, other): # permite ordenar los conciertos por fecha
+        if not isinstance(other, Concierto):
+            return NotImplemented
+        return self.__fecha < other.__fecha
         

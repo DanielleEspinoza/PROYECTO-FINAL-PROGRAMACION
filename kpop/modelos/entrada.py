@@ -6,7 +6,7 @@ Descripción: clases Entrada, EntradaNormal y EntradaVIP, y la fábrica de entra
 """
 
 from abc import ABC, abstractmethod
-
+from kpop.excepciones import TipoEntradaInvalidoError
 
 class Entrada(ABC):
     """Clase abstracta para las entradas, que impide crear una
@@ -32,7 +32,7 @@ class Entrada(ABC):
         pass
 
     def __str__(self): # permite imprimir la entrada y que se lea como un string
-        return f"{self.concierto} {self.precio} {self.tipo}"
+        return f"{self.concierto} ${self.precio} {self.tipo}"
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -92,4 +92,4 @@ class EntradaFactory:
         elif tipo == "VIP":
             return EntradaVIP(concierto)
         else: # si no es ninguna de las dos, da error
-            raise ValueError("Entrada no reconocida")
+            raise TipoEntradaInvalidoError("Entrada no reconocida")

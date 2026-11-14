@@ -1,0 +1,20 @@
+[
+  {"id_concierto": "K001", "cantidad_normal": 2, "cantidad_vip": 1, "cliente": "Ana Mora"},
+  {"id_concierto": "K003", "cantidad_normal": 4, "cantidad_vip": 0, "cliente": "Carlos Jiménez"},
+  {"id_concierto": "K999", "cantidad_normal": 1, "cantidad_vip": 0, "cliente": "Luis Vega"},
+  {"id_concierto": "K007", "cantidad_normal": 0, "cantidad_vip": 4, "cliente": "Daniela Rojas"},
+  {"id_concierto": "K002", "cantidad_normal": 4, "cantidad_vip": 2, "cliente": "Esteban Quesada"},
+  {"id_concierto": "K004", "cantidad_normal": 3, "cantidad_vip": 0, "cliente": "Valeria Soto"},
+  {"id_concierto": "K004", "cantidad_normal": 1, "cantidad_vip": 1, "cliente": "Valeria Soto"},
+  {"id_concierto": "K004", "cantidad_normal": 1, "cantidad_vip": 0, "cliente": "Valeria Soto"},
+  {"id_concierto": "K005", "cantidad_normal": -2, "cantidad_vip": 1, "cliente": "Mariana Castro"},
+  {"id_concierto": "K006", "cantidad_normal": 0, "cantidad_vip": 0, "cliente": "José Pablo Arias"},
+  {"id_concierto": "K015", "cantidad_normal": 2, "cantidad_vip": 0, "cliente": "Fernanda Vargas"},
+  {"id_concierto": "K009", "cantidad_normal": 1, "cantidad_vip": 1},
+  {"id_concierto": "K008", "cantidad_normal": "dos", "cantidad_vip": 0, "cliente": "Andrés Solís"},
+  {"id_concierto": "K007", "cantidad_normal": 0, "cantidad_vip": 3, "cliente": "Sofía Ramírez"},
+  {"id_concierto": "K007", "cantidad_normal": 1, "cantidad_vip": 1, "cliente": "Gabriel Méndez"},
+  {"id_concierto": "K012", "cantidad_normal": 2, "cantidad_vip": 0, "cliente": ""},
+  {"id_concierto": "K011", "cantidad_normal": 1, "cantidad_vip": 1, "cliente": "김민지"},
+  {"id_concierto": "K010", "cantidad_normal": 2, "cantidad_vip": 2, "cliente": "Laura Chaves"}
+]

@@ -1,0 +1,16 @@
+id_concierto,nombre,artista,fecha,lugar,entradas_normales,entradas_vip,precio_normal,precio_vip
+K001,BTS World Tour 2027 (방탄소년단),BTS,2027-03-14,Estadio Nacional - San José,8000,400,95.00,320.00
+K002,BLACKPINK in Your Area 2027,BLACKPINK,2027-02-20,Estadio Nacional - San José,7000,350,90.00,300.00
+K003,TWICE Ready To Be Encore,TWICE,2027-04-05,Arena Ciudad de México,6000,300,80.00,250.00
+K004,Stray Kids Dominate Latam,Stray Kids,2027-05-10,Movistar Arena - Bogotá,5000,250,85.00,260.00
+K005,SEVENTEEN Follow Again,SEVENTEEN,2027-03-28,Estadio Nacional - Lima,6500,300,88.00,280.00
+K006,NewJeans Bunnies Camp Latam,NewJeans,2027-06-12,Parque Viva - Alajuela,3000,150,70.00,210.00
+K007,aespa SYNK Hyper Line,aespa,2027-04-18,Movistar Arena - Santiago,4000,3,75.00,230.00
+K008,ATEEZ Towards the Light,ATEEZ,2027-05-24,Arena Monterrey,4500,200,78.00,240.00
+K009,ENHYPEN Fate Plus,ENHYPEN,2027-07-03,Coliseo de Puerto Rico,4000,180,76.00,235.00
+K010,IVE Show What I Have,IVE,2027-06-26,Parque Viva - Alajuela,3500,160,72.00,220.00
+K011,LE SSERAFIM Flame Rises (르세라핌),LE SSERAFIM,2027-08-15,Arena Ciudad de México,4200,190,74.00,225.00
+K012,TXT Act Promise,TOMORROW X TOGETHER,2027-09-09,Movistar Arena - Buenos Aires,4800,210,80.00,245.00
+K013,ITZY Born To Be,ITZY,2027-07-20,Estadio Nacional - San José,3800,170,70.00,215.00
+K014,NCT 127 Neo City,NCT 127,2027-10-02,Allianz Parque - São Paulo,5500,260,82.00,255.00
+K015,Red Velvet R to V,Red Velvet,2025-11-30,Movistar Arena - Bogotá,3000,150,68.00,200.00

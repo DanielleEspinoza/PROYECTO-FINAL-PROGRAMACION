@@ -1,0 +1,9 @@
+id_concierto,nombre,artista,fecha,lugar,entradas_normales,entradas_vip,precio_normal,precio_vip
+K016,(G)I-DLE iDOL World Tour,(G)I-DLE,2027-08-28,Parque Viva - Alajuela,3200,140,72.00,218.00
+K002,BLACKPINK Encore San José,BLACKPINK,2027-02-21,Estadio Nacional - San José,7000,350,90.00,300.00
+K017,EXO Planet Latam (엑소),EXO,2027-11-06,Estadio Nacional - Lima,5000,240,85.00,270.00
+K018,ZEROBASEONE Timeless World,ZEROBASEONE,2027-09-18,Arena Monterrey,3500,150,-70.00,210.00
+K019,,BOYNEXTDOOR,2027-10-10,Coliseo de Puerto Rico,3000,120,68.00,205.00
+K020,RIIZE Rising Latam,RIIZE,15/10/2027,Movistar Arena - Santiago,3200,130,70.00,212.00
+K021,KISS OF LIFE Lush Tour,KISS OF LIFE,2027-12-04,Arena Ciudad de México,2800,-5,66.00,198.00
+K022,BABYMONSTER See You There,BABYMONSTER,2027-11-20,Movistar Arena - Bogotá,cuatro mil,150,74.00,222.00

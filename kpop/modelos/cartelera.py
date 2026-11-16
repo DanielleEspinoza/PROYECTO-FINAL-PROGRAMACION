@@ -94,3 +94,14 @@ class Cartelera:
             return False # no se pudo guardar
         print(f"Cartelera guardada en {ruta}")
         return True # o sea, se guardo bien
+
+    def agregar_desde_consola(self): # pide los datos al administrador y agrega el concierto, con las mismas validaciones del CSV
+        fila = {} # diccionario vacio que va a funcionar igual que una fila del CSV
+        for campo in CAMPOS: # pregunta los 9 datos en orden
+            fila[campo] = input(f"{campo}: ") # guarda lo que escribe el administrador
+        try: # despues de pedir TODOS los datos, intenta crear y agregar el concierto
+            concierto = validar_fila(fila) # valida y convierte, igual que con el CSV
+            self.agregar_concierto(concierto) # agrega a la cartelera (revisa id repetido)
+            print(f"Concierto {concierto.id_concierto} agregado correctamente")
+        except (ConciertoInvalidoError, IdDuplicadoError) as e: # datos malos o id repetido
+            print(f"No se pudo agregar el concierto: {e}")

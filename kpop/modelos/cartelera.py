@@ -7,7 +7,7 @@ Descripción: clase Cartelera, representa la cartelera de conciertos
 
 import csv
 import errno
-from kpop.modelos.validador import validar_fila
+from kpop.modelos.validador import validar_fila, CAMPOS
 from kpop.excepciones import IdDuplicadoError, ConciertoInvalidoError # excepciones para ids repetidos y filas invalidas
 class Cartelera:
     
@@ -65,3 +65,32 @@ class Cartelera:
         for id_concierto, motivo in rechazados: # desempaca cada tupla (id, motivo)
             print(f"  - {id_concierto}: {motivo}")
         return cargados, rechazados
+
+    def guardar_csv(self, ruta): # guarda la cartelera actualizada en un CSV
+        try: # problemas con el ARCHIVO
+            with open(ruta, "w", newline="", encoding="utf-8") as archivo: # "w" = escribir
+                escritor = csv.DictWriter(archivo, fieldnames=CAMPOS) # crea un escritor de CSV con los 9 campos
+                escritor.writeheader() # escribe el encabezado
+                for concierto in self.listar_conciertos(): # recorre la cartelera
+                    # arma un diccionario con los datos del concierto, leyendo por sus propiedades
+                    escritor.writerow({
+                        "id_concierto": concierto.id_concierto,
+                        "nombre": concierto.nombre,
+                        "artista": concierto.artista,
+                        "fecha": concierto.fecha,
+                        "lugar": concierto.lugar,
+                        "entradas_normales": concierto.entradas_normales,
+                        "entradas_vip": concierto.entradas_vip,
+                        "precio_normal": concierto.precio_normal,
+                        "precio_vip": concierto.precio_vip,
+                    })
+        except OSError as e: # si no se pudo crear o escribir el archivo
+            if e.errno == errno.ENOENT: # la carpeta de destino no existe
+                print(f"No existe la carpeta para guardar: {ruta}")
+            elif e.errno == errno.EACCES: # no hay permiso para escribir ahi
+                print(f"No hay permiso para guardar en: {ruta}")
+            else: # cualquier otro error del sistema
+                print(f"Error al guardar el archivo: {e}")
+            return False # no se pudo guardar
+        print(f"Cartelera guardada en {ruta}")
+        return True # o sea, se guardo bien

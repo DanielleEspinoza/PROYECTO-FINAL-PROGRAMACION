@@ -1,7 +1,7 @@
 """
 Módulo: excepciones.py
-Autores: Danielle Espinoza (parte A), [nombre B] (parte B), [nombre C] (parte C)
-Descripción: excepciones propias del sistema.
+Autores: Danielle Espinoza (parte A), [nombre B] (parte B), Sebastian Cortes (parte C)
+Descripción: excepciones del sistema.
 """
 
 # Excepciones de la parte A, Danielle Espinoza
@@ -17,4 +17,9 @@ class ConciertoInvalidoError(Exception):
 class IdDuplicadoError(Exception):
     """Cuando se intenta agregar un concierto con un id que ya existe en la cartelera.
     La usa la cartelera al agregar conciertos"""
+    pass
+
+# Excepción de la parte C
+class ErrorExportacionFactura(Exception):
+    """Cuando ocurre un error al guardar una factura."""
     pass

@@ -1,4 +1,3 @@
-
 """
 Módulo: procesador.py
 Parte B - Compras
@@ -9,16 +8,16 @@ Descripción: procesa las compras de un archivo JSON, las valida y guarda el res
 import json
 import errno
 from kpop.compras.validador import ValidadorCompra
-from kpop.compras.descuentos import SinDescuento, DescuentoGrupo, DescuentoPreventa
+from kpop.compras.descuentos import elegir_descuento
 from kpop.excepciones import CompraInvalidaError
 
 
 class ProcesadorCompras:
     """Lee las compras de un archivo, las valida una por una y arma el resumen."""
 
-    def __init__(self):
+    def __init__(self, historial):
         self.__validador = ValidadorCompra()
-        self.__historial = {}    # (cliente, id_concierto) -> entradas ya compradas
+        self.__historial = historial  # (cliente, id_concierto) -> entradas ya compradas, compartido con el carrito
         self.__aceptadas = []    # compras que pasaron todas las reglas
         self.__rechazadas = []   # tuplas (compra, motivo) de las que no pasaron
 
@@ -47,16 +46,8 @@ class ProcesadorCompras:
 
     def _calcular_total(self, concierto, normales, vip):
         subtotal = normales * concierto.precio_normal + vip * concierto.precio_vip
-        cantidad = normales + vip
-        estrategias = [SinDescuento(), DescuentoGrupo(), DescuentoPreventa()]
-        mejor = estrategias[0]
-        mejor_total = mejor.aplicar(subtotal, cantidad, concierto)
-        for estrategia in estrategias:
-            total = estrategia.aplicar(subtotal, cantidad, concierto)  # polimorfismo
-            if total < mejor_total:
-                mejor = estrategia
-                mejor_total = total
-        return subtotal, mejor, mejor_total
+        descuento, total = elegir_descuento(subtotal, normales + vip, concierto)
+        return subtotal, descuento, total
 
     def procesar(self, ruta):
         compras = self._leer_compras(ruta)

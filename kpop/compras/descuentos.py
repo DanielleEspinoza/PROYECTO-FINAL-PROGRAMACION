@@ -1,7 +1,9 @@
+"""
 Módulo: descuentos.py
-Parte B - Compra
-Autora: Valentina Perez
-Descripción: clases de descuento que se aplican a una compra.
+Parte B - Compras
+Autor: Valentina Perez
+Descripción: clases de descuento que se aplican a una compra (patrón Estrategia).
+"""
 
 from datetime import date
 
@@ -55,3 +57,16 @@ class DescuentoPreventa(Descuento):
 
     def __repr__(self):
         return "DescuentoPreventa()"
+
+
+def elegir_descuento(subtotal, cantidad, concierto):
+    """Prueba todas las estrategias y devuelve la que deja el total más bajo, con ese total."""
+    estrategias = [SinDescuento(), DescuentoGrupo(), DescuentoPreventa()]
+    mejor = estrategias[0]
+    mejor_total = mejor.aplicar(subtotal, cantidad, concierto)
+    for estrategia in estrategias:
+        total = estrategia.aplicar(subtotal, cantidad, concierto)  # polimorfismo
+        if total < mejor_total:
+            mejor = estrategia
+            mejor_total = total
+    return mejor, mejor_total

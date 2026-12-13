@@ -31,6 +31,11 @@ class Entrada(ABC):
     def tipo(self):
         pass
 
+    @property
+    @abstractmethod
+    def beneficios(self):
+        pass
+
     def __str__(self): # permite imprimir la entrada y que se lea como un string
         return f"{self.concierto.nombre} ${self.precio} {self.tipo}"
 
@@ -50,6 +55,10 @@ class EntradaNormal(Entrada):
     def tipo(self):
         return "NORMAL"
 
+    @property # permite leerlo desde afuera, la normal no tiene beneficios
+    def beneficios(self):
+        return ()
+    
     # Se borra el __str__ porque ya lo hereda de la clase padre.
     # El padre sabe qué mostrar porque usa self.precio y self.tipo,
     # y como self es una EntradaNormal, responden las versiones de esta clase.
@@ -74,8 +83,12 @@ class EntradaVIP(Entrada):
     def tipo(self):
         return "VIP"
 
+    @property
+    def beneficios(self):
+        return self.BENEFICIOS
+
     def __str__(self): # toma el string de la clase padre y le agrega los beneficios
-        return super().__str__() + " | Beneficios: " + ", ".join(self.BENEFICIOS)
+        return super().__str__() + " | Beneficios: " + ", ".join(self.beneficios)
     
 # ------------------------------------------------------------------------------------------------------------------------------------------------
 

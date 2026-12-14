@@ -58,7 +58,16 @@ def iniciar_programa():
 
                 if opcion_admin == "1":
                     cartelera = Cartelera()
-                    cartelera.cargar_csv("datos/conciertos.csv")
+
+                    ruta_csv = input(
+                        "\nIngrese la ruta del archivo CSV (ej. datos/conciertos.csv): "
+                    ).strip()
+
+                    if ruta_csv == "":
+                        print("\nDebe ingresar una ruta de archivo.")
+
+                    else:
+                        cartelera.cargar_csv(ruta_csv)
 
                 elif opcion_admin == "4":
                     cartelera = Cartelera()
@@ -80,7 +89,12 @@ def iniciar_programa():
 
                 elif opcion_admin == "7":
                     cartelera = Cartelera()
-                    cartelera.guardar_csv("datos/conciertos.csv")
+                    ruta_guardado = "datos/cartelera_actualizada.csv"
+
+                    cartelera.guardar_csv(ruta_guardado)
+
+                    print("\nCartelera actualizada guardada correctamente.")
+                    print("Archivo:", ruta_guardado)
 
                 elif opcion_admin == "5":
                     cartelera = Cartelera()
@@ -142,88 +156,107 @@ def iniciar_programa():
                         print("Primero debe cargar un archivo CSV.")
 
                     else:
-                        procesador = ProcesadorCompras(historial_compras)
+                        ruta_json = input(
+                            "\nIngrese la ruta del archivo JSON de compras (ej. datos/compras.json): "
+                        ).strip()
 
-                        procesador.procesar("datos/compras.json")
+                        if ruta_json == "":
+                            print("\nDebe ingresar una ruta de archivo.")
 
-                        print("\n====================================")
-                        print("       RESUMEN DE COMPRAS")
-                        print("====================================")
+                        else:
+                            procesador = ProcesadorCompras(historial_compras)
+                            procesador.procesar(ruta_json)
 
-                        procesador.mostrar_resumen()
+                            print("\n====================================")
+                            print("       RESUMEN DE COMPRAS")
+                            print("====================================")
 
-                        procesador.guardar_resumen(
-                            "datos/resumen_compras.json"
-                        )
+                            procesador.mostrar_resumen()
 
-                        compras_aceptadas = procesador.aceptadas
-
-                        for compra in compras_aceptadas:
-                            id_concierto = compra["concierto"].id_concierto
-
-                            ingresos_por_concierto[id_concierto] = (
-                                ingresos_por_concierto.get(id_concierto, 0) + compra["total"]
-)
-                            factura = Factura(
-                                f"F-{numero_factura:03d}",
-                                compra["cliente"],
-                                date.today(),
-                                compra["concierto"],
-                                compra["normales"],
-                                compra["vip"],
-                                str(compra["descuento"]),
-                                compra["total"]
+                            procesador.guardar_resumen(
+                                "datos/resumen_compras.json"
                             )
 
-                            registro_facturas.agregar_factura(factura)
+                            compras_aceptadas = procesador.aceptadas
 
-                            print("\nFactura generada:")
-                            print(factura)
+                            for compra in compras_aceptadas:
+                                id_concierto = compra["concierto"].id_concierto
 
-                            print("\nSeleccione el formato de la factura:")
-                            print("1. CSV")
-                            print("2. JSON")
+                                ingresos_por_concierto[id_concierto] = (
+                                    ingresos_por_concierto.get(id_concierto, 0) + compra["total"]
+                                )
 
-                            while True:
-                                formato = input("Seleccione una opción: ")
+                                factura = Factura(
+                                    f"F-{numero_factura:03d}",
+                                    compra["cliente"],
+                                    date.today(),
+                                    compra["concierto"],
+                                    compra["normales"],
+                                    compra["vip"],
+                                    str(compra["descuento"]),
+                                    compra["total"]
+                                )
 
-                                if formato == "1":
-                                    exportador = ExportadorCSV()
-                                    extension = "csv"
-                                    break
+                                registro_facturas.agregar_factura(factura)
 
-                                elif formato == "2":
-                                    exportador = ExportadorJSON()
-                                    extension = "json"
-                                    break
+                                print("\nFactura generada:")
+                                print(factura)
 
-                                else:
-                                    print("Opción inválida. Seleccione 1 o 2.")
+                                print("\nSeleccione el formato de la factura:")
+                                print("1. CSV")
+                                print("2. JSON")
 
-                            nombre_archivo = input(
-                                "Ingrese el nombre del archivo (sin extensión): "
-                            ).strip()
+                                while True:
+                                    formato = input("Seleccione una opción: ")
 
-                            if nombre_archivo == "":
-                                nombre_archivo = f"factura_{factura.numero_factura}"
+                                    if formato == "1":
+                                        exportador = ExportadorCSV()
+                                        extension = "csv"
+                                        break
 
-                            ruta = f"datos/{nombre_archivo}.{extension}"
+                                    elif formato == "2":
+                                        exportador = ExportadorJSON()
+                                        extension = "json"
+                                        break
 
-                            try:
-                                exportador.exportar(factura, ruta)
-                                print(f"Factura exportada correctamente: {ruta}")
+                                    else:
+                                        print("Opción inválida. Seleccione 1 o 2.")
 
-                            except ErrorExportacionFactura as error:
-                                print("\nNo se pudo exportar la factura:")
-                                print(error)
+                                nombre_archivo = input(
+                                    "Ingrese el nombre del archivo (sin extensión): "
+                                ).strip()
 
-                            numero_factura += 1
+                                if nombre_archivo == "":
+                                    nombre_archivo = f"factura_{factura.numero_factura}"
+
+                                ruta = f"datos/{nombre_archivo}.{extension}"
+
+                                try:
+                                    exportador.exportar(factura, ruta)
+                                    print(f"Factura exportada correctamente: {ruta}")
+
+                                except ErrorExportacionFactura as error:
+                                    print("\nNo se pudo exportar la factura:")
+                                    print(error)
+
+                                numero_factura += 1
+
 
                 else:
                     print("\nOpción inválida. Intente nuevamente.")
 
         elif opcion == "2":
-            cliente = Cliente("Cliente")
+            nombre_cliente = ""
+
+            while nombre_cliente == "":
+                nombre_cliente = input(
+                    "\nIngrese su nombre: "
+                ).strip()
+
+                if nombre_cliente == "":
+                    print("El nombre no puede estar vacío. Intente nuevamente.")
+
+            cliente = Cliente(nombre_cliente)
             print("\nBienvenido,", cliente.nombre)
             carrito = Carrito(cliente.nombre, historial_compras)
 

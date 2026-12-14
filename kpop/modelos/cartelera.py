@@ -7,7 +7,7 @@ Descripción: clase Cartelera, representa la cartelera de conciertos
 
 import csv
 import errno
-from kpop.modelos.validador import validar_fila, CAMPOS
+from kpop.modelos.validador import AdaptadorFilaConcierto, CAMPOS
 from kpop.excepciones import IdDuplicadoError, ConciertoInvalidoError # excepciones para ids repetidos y filas invalidas
 class Cartelera:
     
@@ -45,7 +45,7 @@ class Cartelera:
                 lector = csv.DictReader(archivo) # crea un lector de CSV, cada fila es un diccionario
                 for fila in lector: # recorre el CSV
                     try: # try chico: problemas con UNA FILA, si falla sigue con la siguiente
-                        concierto = validar_fila(fila) # valida y convierte la fila en un concierto
+                        concierto = AdaptadorFilaConcierto(fila).obtener_concierto() # el adaptador convierte la fila en un concierto
                         self.agregar_concierto(concierto) # agrega el concierto a la cartelera
                         cargados += 1 # aumenta el contador de cargados
                     except (ConciertoInvalidoError, IdDuplicadoError) as e: # datos malos o id repetido
@@ -100,7 +100,7 @@ class Cartelera:
         for campo in CAMPOS: # pregunta los 9 datos en orden
             fila[campo] = input(f"{campo}: ") # guarda lo que escribe el administrador
         try: # despues de pedir TODOS los datos, intenta crear y agregar el concierto
-            concierto = validar_fila(fila) # valida y convierte, igual que con el CSV
+            concierto = AdaptadorFilaConcierto(fila).obtener_concierto() # el adaptador convierte la fila en un concierto, igual que con el CSV
             self.agregar_concierto(concierto) # agrega a la cartelera (revisa id repetido)
             print(f"Concierto {concierto.id_concierto} agregado correctamente")
         except (ConciertoInvalidoError, IdDuplicadoError) as e: # datos malos o id repetido

@@ -2,7 +2,7 @@
 Módulo: validador.py
 Parte A - Conciertos
 Autora: Danielle Espinoza
-Descripción: Funciones para validar y convertir una fila del CSV en un Concierto
+Descripción: Funciones para validar, convertir una fila del CSV en un Concierto y y el adaptador de filas a conciertos
 """
 
 from datetime import datetime 
@@ -49,5 +49,14 @@ def convertir_precio(texto, campo): # convierte el texto a numero decimal y revi
     if numero <= 0: # si es negativo o cero (ej: -70)
         raise ConciertoInvalidoError(f"El campo {campo} debe ser mayor a cero")
     return numero # si paso las dos revisiones, devuelve el numero
+
+class AdaptadorFilaConcierto:
+    """Adapta una fila del CSV (diccionario de textos) a un objeto Concierto"""
+
+    def __init__(self, fila):
+        self.__fila = fila # guarda la fila tal como viene de afuera
+
+    def obtener_concierto(self): # devuelve la fila ya convertida en Concierto
+        return validar_fila(self.__fila)
 
 

@@ -7,6 +7,7 @@ mostrar el contenido, calcular el total y confirmar la compra.
 """
 
 from kpop.compras.validador import ValidadorCompra
+from kpop.modelos.entrada import EntradaFactory  # NUEVO
 from kpop.compras.descuentos import elegir_descuento
 from kpop.excepciones import CompraInvalidaError
 
@@ -17,7 +18,7 @@ class Carrito:
     def __init__(self, cliente, historial):
         self.__cliente = cliente
         self.__historial = historial  # el mismo diccionario que usa el procesador
-        self.__items = {}  # id_concierto -> {"concierto": ..., "normales": ..., "vip": ...}
+        self.__items = {}  # id_concierto -> {"concierto": ..., "normales": ..., "vip": ..., "entradas": [...]}
         self.__validador = ValidadorCompra()
 
     @property
@@ -41,6 +42,16 @@ class Carrito:
             raise CompraInvalidaError("Debe indicar al menos una entrada")
         return normales, vip
 
+    # NUEVO: todo este método
+    def _crear_entradas(self, concierto, normales, vip):
+        # usa la fábrica de la parte A para crear un objeto Entrada por cada entrada del carrito
+        entradas = []
+        for _ in range(normales):
+            entradas.append(EntradaFactory.crear_entrada("NORMAL", concierto))
+        for _ in range(vip):
+            entradas.append(EntradaFactory.crear_entrada("VIP", concierto))
+        return entradas
+
     def agregar(self, id_concierto, normales, vip):
         normales, vip = self._convertir_cantidades(normales, vip)
         item = self.__items.get(id_concierto)
@@ -55,7 +66,12 @@ class Carrito:
         }
         # mismas 7 reglas que las compras del archivo (límite y stock con el total del carrito)
         cliente, concierto, normales, vip = self.__validador.validar(compra, self.__historial)
-        self.__items[id_concierto] = {"concierto": concierto, "normales": normales, "vip": vip}
+        self.__items[id_concierto] = {  # NUEVO: ahora también guarda las entradas
+            "concierto": concierto,
+            "normales": normales,
+            "vip": vip,
+            "entradas": self._crear_entradas(concierto, normales, vip),
+        }
 
     def eliminar(self, id_concierto, normales, vip):
         item = self.__items.get(id_concierto)
@@ -68,6 +84,8 @@ class Carrito:
         item["vip"] -= vip
         if item["normales"] + item["vip"] == 0:  # si ya no quedan entradas, se quita el concierto
             del self.__items[id_concierto]
+        else:  # NUEVO: si quedan, se vuelven a crear las entradas con las cantidades nuevas
+            item["entradas"] = self._crear_entradas(item["concierto"], item["normales"], item["vip"])
 
     def _calcular(self, item):
         concierto = item["concierto"]
@@ -92,6 +110,15 @@ class Carrito:
             subtotal, descuento, total = self._calcular(item)
             print(f"  - {id_concierto} {item['concierto'].nombre} | {item['normales']} normales, "
                   f"{item['vip']} VIP | Subtotal: {subtotal:.2f} | {descuento} | Total: {total:.2f}")
+            # NUEVO: se le piden los beneficios a cada entrada sin preguntar de qué tipo es
+            # (polimorfismo): la VIP devuelve sus beneficios y la normal una tupla vacía
+            beneficios = []
+            for entrada in item["entradas"]:
+                for beneficio in entrada.beneficios:
+                    if beneficio not in beneficios:  # para no repetirlos si hay varias VIP
+                        beneficios.append(beneficio)
+            if beneficios:
+                print(f"      Beneficios: {', '.join(beneficios)}")
         print(f"Total a pagar: {self.total:.2f}")
 
     def confirmar(self):

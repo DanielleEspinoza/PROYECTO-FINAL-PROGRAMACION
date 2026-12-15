@@ -54,7 +54,7 @@ class ProcesadorCompras:
         for compra in compras: 
             try:
                 cliente, concierto, normales, vip = self.__validador.validar(compra, self.__historial)
-                concierto.vender(normales, vip)  # solo se vende si pasó todas las reglas
+                concierto.vender(normales, vip) 
                 clave = (cliente, concierto.id_concierto)
                 self.__historial[clave] = self.__historial.get(clave, 0) + normales + vip
                 subtotal, descuento, total = self._calcular_total(concierto, normales, vip)
@@ -76,7 +76,7 @@ class ProcesadorCompras:
             print(f"  - {a['cliente']} | {a['concierto'].id_concierto} | "
                   f"{a['normales']} normales, {a['vip']} VIP | {a['descuento']} | Total: {a['total']:.2f}")
         print(f"Compras rechazadas: {len(self.__rechazadas)}")
-        for compra, motivo in self.__rechazadas:  # desempaca cada tupla (compra, motivo)
+        for compra, motivo in self.__rechazadas: 
             print(f"  - {compra.get('cliente')} | {compra.get('id_concierto')}: {motivo}")
 
     def guardar_resumen(self, ruta):

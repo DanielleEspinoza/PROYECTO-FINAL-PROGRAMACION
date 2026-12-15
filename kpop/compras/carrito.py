@@ -7,7 +7,7 @@ mostrar el contenido, calcular el total y confirmar la compra.
 """
 
 from kpop.compras.validador import ValidadorCompra
-from kpop.modelos.entrada import EntradaFactory  # NUEVO
+from kpop.modelos.entrada import EntradaFactory  
 from kpop.compras.descuentos import elegir_descuento
 from kpop.excepciones import CompraInvalidaError
 
@@ -17,8 +17,8 @@ class Carrito:
 
     def __init__(self, cliente, historial):
         self.__cliente = cliente
-        self.__historial = historial  # el mismo diccionario que usa el procesador
-        self.__items = {}  # id_concierto -> {"concierto": ..., "normales": ..., "vip": ..., "entradas": [...]}
+        self.__historial = historial  
+        self.__items = {}  
         self.__validador = ValidadorCompra()
 
     @property
@@ -66,7 +66,7 @@ class Carrito:
         }
         
         cliente, concierto, normales, vip = self.__validador.validar(compra, self.__historial)
-        self.__items[id_concierto] = {  # NUEVO: ahora también guarda las entradas
+        self.__items[id_concierto] = {  
             "concierto": concierto,
             "normales": normales,
             "vip": vip,
@@ -82,9 +82,9 @@ class Carrito:
             raise CompraInvalidaError("No puede eliminar más entradas de las que tiene en el carrito")
         item["normales"] -= normales
         item["vip"] -= vip
-        if item["normales"] + item["vip"] == 0:  # si ya no quedan entradas, se quita el concierto
+        if item["normales"] + item["vip"] == 0:  
             del self.__items[id_concierto]
-        else:  # NUEVO: si quedan, se vuelven a crear las entradas con las cantidades nuevas
+        else:  
             item["entradas"] = self._crear_entradas(item["concierto"], item["normales"], item["vip"])
 
     def _calcular(self, item):
@@ -114,7 +114,7 @@ class Carrito:
             beneficios = []
             for entrada in item["entradas"]:
                 for beneficio in entrada.beneficios:
-                    if beneficio not in beneficios:  # para no repetirlos si hay varias VIP
+                    if beneficio not in beneficios:  
                         beneficios.append(beneficio)
             if beneficios:
                 print(f"      Beneficios: {', '.join(beneficios)}")
@@ -150,7 +150,7 @@ class Carrito:
                 "descuento": descuento,
                 "total": total,
             })
-        self.__items = {}  # se vacía el carrito después de comprar
+        self.__items = {} 
         return compras
 
     def __str__(self):

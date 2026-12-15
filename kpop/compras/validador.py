@@ -8,51 +8,49 @@ Descripción: valida que una compra cumpla las reglas de la sección 5.
 from kpop.modelos.cartelera import Cartelera
 from kpop.excepciones import CompraInvalidaError
 
-LIMITE_POR_CLIENTE = 5  # máximo de entradas por cliente en un mismo concierto
-
+LIMITE_POR_CLIENTE = 5  
 
 class ValidadorCompra:
     """Revisa una compra y lanza CompraInvalidaError si no cumple alguna regla."""
 
     def __init__(self):
-        self.__cartelera = Cartelera()  # la misma cartelera de todo el programa (Singleton)
-
+        self.__cartelera = Cartelera() 
     def _validar_cliente(self, compra):
-        cliente = compra.get("cliente")  # .get devuelve None si falta la clave (K009)
-        if cliente is None or str(cliente).strip() == "":  # falta o está vacío (K012)
+        cliente = compra.get("cliente")  
+        if cliente is None or str(cliente).strip() == "": 
             raise CompraInvalidaError("El nombre del cliente está vacío o falta")
         return str(cliente).strip()
 
     def _validar_concierto(self, compra):
         id_concierto = compra.get("id_concierto")
         concierto = self.__cartelera.buscar_concierto(id_concierto)
-        if concierto is None:  # no está en la cartelera (K999)
+        if concierto is None:  
             raise CompraInvalidaError("El concierto no existe")
-        if concierto.ya_paso():  # la fecha ya pasó (K015)
+        if concierto.ya_paso():  
             raise CompraInvalidaError("El concierto ya pasó")
         return concierto
 
     def _validar_cantidad(self, valor):
-        if not isinstance(valor, int):  # texto como "dos" (K008)
+        if not isinstance(valor, int):  
             raise CompraInvalidaError("La cantidad debe ser un número entero")
-        if valor < 0:  # número negativo (K005)
+        if valor < 0:  
             raise CompraInvalidaError("La cantidad no puede ser negativa")
         return valor
 
     def _validar_cantidades(self, compra):
         normales = self._validar_cantidad(compra.get("cantidad_normal"))
         vip = self._validar_cantidad(compra.get("cantidad_vip"))
-        if normales + vip == 0:  # compra sin entradas (K006)
+        if normales + vip == 0:  
             raise CompraInvalidaError("Debe comprar al menos una entrada")
         return normales, vip
 
     def _validar_stock(self, concierto, normales, vip):
-        if not concierto.hay_stock(normales, vip):  # no alcanzan las entradas (Daniela, Gabriel)
+        if not concierto.hay_stock(normales, vip):  
             raise CompraInvalidaError("No hay suficientes entradas disponibles")
 
     def _validar_limite(self, cliente, concierto, normales, vip, historial):
-        ya_compradas = historial.get((cliente, concierto.id_concierto), 0)  # 0 si nunca compró aquí
-        if ya_compradas + normales + vip > LIMITE_POR_CLIENTE:  # Esteban, Valeria (3ª)
+        ya_compradas = historial.get((cliente, concierto.id_concierto), 0)  
+        if ya_compradas + normales + vip > LIMITE_POR_CLIENTE:  
             raise CompraInvalidaError("El cliente superaría el límite de 5 entradas")
 
     def validar(self, compra, historial):

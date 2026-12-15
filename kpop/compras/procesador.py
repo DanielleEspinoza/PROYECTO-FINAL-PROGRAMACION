@@ -17,13 +17,13 @@ class ProcesadorCompras:
 
     def __init__(self, historial):
         self.__validador = ValidadorCompra()
-        self.__historial = historial  # (cliente, id_concierto) -> entradas ya compradas, compartido con el carrito
-        self.__aceptadas = []    # compras que pasaron todas las reglas
-        self.__rechazadas = []   # tuplas (compra, motivo) de las que no pasaron
+        self.__historial = historial  
+        self.__aceptadas = []   
+        self.__rechazadas = []   
 
-    @property  # Sebastián las usa para generar las facturas
+    @property 
     def aceptadas(self):
-        return list(self.__aceptadas)  # una copia, para que no modifiquen la original
+        return list(self.__aceptadas)  
 
     @property
     def rechazadas(self):
@@ -34,15 +34,15 @@ class ProcesadorCompras:
             with open(ruta, encoding="utf-8") as archivo:
                 return json.load(archivo)
         except OSError as e:
-            if e.errno == errno.ENOENT:  # el archivo no existe
+            if e.errno == errno.ENOENT:  
                 print(f"No se encontró el archivo: {ruta}")
-            elif e.errno == errno.EACCES:  # no hay permiso
+            elif e.errno == errno.EACCES:  
                 print(f"No hay permiso para abrir el archivo: {ruta}")
             else:
                 print(f"Error al abrir el archivo: {e}")
         except json.JSONDecodeError:
             print(f"El archivo {ruta} no es un JSON válido")
-        return []  # si algo falló, no hay compras que procesar
+        return []  
 
     def _calcular_total(self, concierto, normales, vip):
         subtotal = normales * concierto.precio_normal + vip * concierto.precio_vip
@@ -51,7 +51,7 @@ class ProcesadorCompras:
 
     def procesar(self, ruta):
         compras = self._leer_compras(ruta)
-        for compra in compras:  # en el orden del archivo
+        for compra in compras: 
             try:
                 cliente, concierto, normales, vip = self.__validador.validar(compra, self.__historial)
                 concierto.vender(normales, vip)  # solo se vende si pasó todas las reglas
@@ -68,7 +68,7 @@ class ProcesadorCompras:
                     "total": total,
                 })
             except CompraInvalidaError as e:
-                self.__rechazadas.append((compra, str(e)))  # guarda la compra y el motivo
+                self.__rechazadas.append((compra, str(e))) 
 
     def mostrar_resumen(self):
         print(f"Compras aceptadas: {len(self.__aceptadas)}")
@@ -80,8 +80,7 @@ class ProcesadorCompras:
             print(f"  - {compra.get('cliente')} | {compra.get('id_concierto')}: {motivo}")
 
     def guardar_resumen(self, ruta):
-        # los objetos Concierto y Descuento no se pueden guardar en JSON,
-        # así que se guardan como texto (el id y el nombre del descuento)
+
         resumen = {
             "aceptadas": [
                 {
@@ -102,11 +101,11 @@ class ProcesadorCompras:
         }
         try:
             with open(ruta, "w", encoding="utf-8") as archivo:
-                json.dump(resumen, archivo, ensure_ascii=False, indent=4)  # ensure_ascii=False guarda bien el coreano
+                json.dump(resumen, archivo, ensure_ascii=False, indent=4)  
         except OSError as e:
-            if e.errno == errno.ENOENT:  # la carpeta de destino no existe
+            if e.errno == errno.ENOENT:  
                 print(f"No existe la carpeta para guardar: {ruta}")
-            elif e.errno == errno.EACCES:  # no hay permiso
+            elif e.errno == errno.EACCES:  
                 print(f"No hay permiso para guardar en: {ruta}")
             else:
                 print(f"Error al guardar el archivo: {e}")
